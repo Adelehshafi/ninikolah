@@ -26,7 +26,7 @@ window.NINIKOLAH = {
       ] },
     { id: 'teddy', model: 'bear', cat: 'knit', season: 'winter', price: 740000, sizes: ['0-6m', '6-12m', '1-2y', '2-4y'], badge: 'new', yaw: -0.4,
       fa: { name: 'بافت خرسی گوش‌دار', short: 'گوش‌های کوچک خرسی، لبهٔ کش‌باف نرم', desc: 'محبوب‌ترین کلاه برای نوزادها. گوش‌های خرسی پر از الیاف نرم هستند و لبهٔ کش‌باف کلاه را بدون فشار روی سر نگه می‌دارد.', material: '۷۰٪ پنبهٔ ارگانیک، ۳۰٪ پشم مرینو' },
-      en: { name: 'Teddy Ear Beanie', short: 'Little bear ears and a soft ribbed cuff', desc: 'Our most loved hat for babies. The bear ears are softly filled, and the ribbed cuff holds the hat in place without pressing on the head.', material: '70% organic cotton, 30% merino wool' },
+      en: { name: 'Teddy Ear Beanie', short: 'Little bear ears and a soft ribbed cuff', desc: 'Our most-loved hat for babies. The bear ears are softly filled, and the ribbed cuff holds the hat in place without pressing on the head.', material: '70% organic cotton, 30% merino wool' },
       colors: [
         { id: 'honey', fa: 'عسلی', en: 'Honey', main: '#C9A57E', second: '#F3E6D3', env: '#F4E9DA' },
         { id: 'cocoa', fa: 'کاکائویی', en: 'Cocoa', main: '#8A6650', second: '#E9D5BF', env: '#EFE2D6' },
@@ -66,7 +66,7 @@ window.NINIKOLAH = {
       ] },
     { id: 'minicap', model: 'cap', cat: 'cap', season: 'all', price: 560000, sizes: ['2-4y', '4-8y', '8-12y'], yaw: 0.75,
       fa: { name: 'کپ شش‌ترک کودک', short: 'نقاب منحنی، زیر نقاب رنگی', desc: 'کپ پنبه‌ای شش‌ترک با سوراخ‌های تهویه و نقاب منحنی. زیر نقاب رنگ متضاد دارد و بند پشت کلاه قابل تنظیم است.', material: '۱۰۰٪ پنبهٔ کجراه (توئیل)' },
-      en: { name: 'Mini Six-Panel Cap', short: 'Curved visor with a contrast underside', desc: 'A six-panel cotton cap with air eyelets and a curved visor. The underside of the visor comes in a contrast colour, and the back strap adjusts.', material: '100% cotton twill' },
+      en: { name: 'Mini Six-Panel Cap', short: 'Curved visor with a contrast underside', desc: 'A six-panel cotton cap with air eyelets and a curved visor. The underside of the visor comes in a contrast color, and the back strap adjusts.', material: '100% cotton twill' },
       colors: [
         { id: 'coral', fa: 'مرجانی', en: 'Coral', main: '#E46B5A', second: '#2F3E6B', env: '#FDE4DE' },
         { id: 'navy', fa: 'سرمه‌ای', en: 'Navy', main: '#2F3E6B', second: '#E46B5A', env: '#E2E8F6' },

@@ -25,12 +25,15 @@
   function t(k, vars) {
     var s = (T[lang] && T[lang][k] != null) ? T[lang][k] : (T.fa[k] != null ? T.fa[k] : k);
     if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+    /* “1 styles” reads “1 style” in English */
+    if (vars && lang === 'en') s = s.replace(/(^|\s)1 (style|hat|color|item)s\b/g, '$11 $2');
     return s;
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) { return new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n); }
   function digits(s) { return lang === 'fa' ? String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) : String(s); }
-  function money(n) { return num(n) + ' ' + t('toman'); }
+  /* Prices are stored in toman; English shows them in US dollars at a fixed sample rate. */
+  function money(n) { return lang === 'fa' ? num(n) + ' ' + t('toman') : '$' + (n / 25000).toFixed(2); }
   function toLatin(s) { return String(s).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
   function P(id) { for (var i = 0; i < D.products.length; i++) if (D.products[i].id === id) return D.products[i]; return null; }
   function L(p) { return p[lang]; }
@@ -116,7 +119,7 @@
       '<div class="foot-brand"><a class="logo" href="#home">' + LOGO + '<span>' + t('brand') + '</span></a><p>' + t('tagline') + '. ' + t('foot.made') + '.</p><p><span class="demo-pill">' + ic('info') + t('demo') + '</span> ' + t('foot.demo') + '</p></div>' +
       '<div><h4>' + t('foot.shop') + '</h4><ul><li><a href="#shop">' + t('shop.title') + '</a></li><li><a href="#shop-knit">' + t('nav.knit') + '</a></li><li><a href="#shop-summer">' + t('nav.summer') + '</a></li><li><a href="#shop-cap">' + t('col.daily') + '</a></li><li><a href="#wish">' + t('foot.wish') + '</a></li></ul></div>' +
       '<div><h4>' + t('foot.help') + '</h4><ul><li><a href="#size">' + t('nav.size') + '</a></li><li><a href="#help-ship">' + t('foot.ship') + '</a></li><li><a href="#help-faq">' + t('foot.faq') + '</a></li><li><a href="#help-contact">' + t('foot.contact') + '</a></li></ul></div>' +
-      '<div><h4>' + t('foot.brand') + '</h4><ul><li><a href="#about">' + t('nav.about') + '</a></li><li><button class="flink" data-action="lang">' + t('a.lang') + '</button></li><li><button class="flink" data-action="theme">' + (isDark() ? t('foot.light') : t('foot.dark')) + '</button></li></ul></div>' +
+      '<div><h4>' + t('foot.brand') + '</h4><ul><li><a href="#about">' + t('nav.about') + '</a></li><li><button class="flink" data-action="lang" lang="' + (lang === 'fa' ? 'en' : 'fa') + '">' + t('a.lang') + '</button></li><li><button class="flink" data-action="theme">' + (isDark() ? t('foot.light') : t('foot.dark')) + '</button></li></ul></div>' +
       '</div><div class="foot-bottom"><span>© ' + (lang === 'fa' ? '۱۴۰۵' : '2026') + ' ' + t('brand') + '</span><span>' + t('foot.made') + '</span></div></div>';
   }
   function isDark() { var a = document.documentElement.getAttribute('data-theme'); if (a) return a === 'dark'; return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
@@ -436,7 +439,7 @@
     for (var i = 0; i < 36; i++) conf += '<i style="left:' + (i * 2.8 % 100) + '%;background:' + colors[i % 6] + ';animation-delay:' + (i % 9) * 0.12 + 's"></i>';
     var prov = PROV[+o.prov] || PROV[0];
     return '<div class="wrap"><div class="done"><div class="confetti" aria-hidden="true">' + conf + '</div><span class="tick">' + ic('check') + '</span><h1>' + t('done.title') + '</h1><span style="color:var(--ink-2);font-weight:700">' + t('done.no') + '</span><span class="no num" dir="ltr">' + digits(o.no) + '</span>' +
-      '<p>' + t('done.to') + ': ' + esc(o.name) + ' · ' + esc(lang === 'fa' ? prov[0] : prov[1]) + '، ' + esc(o.city) + '</p><p><b class="num" style="color:var(--ink)">' + money(o.total) + '</b></p><p>' + t('done.sub') + '</p><a class="btn btn-primary" href="#shop">' + t('done.cta') + '</a></div></div>';
+      '<p>' + t('done.to') + ': ' + esc(o.name) + ' · ' + esc(lang === 'fa' ? prov[0] : prov[1]) + (lang === 'fa' ? '، ' : ', ') + esc(o.city) + '</p><p><b class="num" style="color:var(--ink)">' + money(o.total) + '</b></p><p>' + t('done.sub') + '</p><a class="btn btn-primary" href="#shop">' + t('done.cta') + '</a></div></div>';
   }
 
   /* content pages */
@@ -505,7 +508,7 @@
   function openMenu() {
     openLayer('menu', '<aside class="drawer left" role="dialog" aria-modal="true" aria-label="' + t('a.menu') + '"><div class="drawer-h"><a class="logo" href="#home" data-action="close-layer-go" data-to="home">' + LOGO + '<span>' + t('brand') + '</span></a><button class="icon-btn" data-action="close-layer" aria-label="' + t('a.close') + '" data-autofocus>' + ic('close') + '</button></div><div class="drawer-b"><nav class="mnav">' +
       [['shop', 'nav.shop'], ['shop-knit', 'nav.knit'], ['shop-summer', 'nav.summer'], ['shop-cap', 'col.daily'], ['size', 'nav.size'], ['about', 'nav.about'], ['help', 'nav.help'], ['wish', 'foot.wish']].map(function (x) { return '<a href="#' + x[0] + '" data-action="close-layer-go" data-to="' + x[0] + '">' + t(x[1]) + ic('arrow', 'flip') + '</a>'; }).join('') +
-      '<button data-action="lang">' + t('a.lang') + '</button><button data-action="theme">' + (isDark() ? t('foot.light') : t('foot.dark')) + ic(isDark() ? 'sun' : 'moon') + '</button></nav></div></aside>');
+      '<button data-action="lang" lang="' + (lang === 'fa' ? 'en' : 'fa') + '">' + t('a.lang') + '</button><button data-action="theme">' + (isDark() ? t('foot.light') : t('foot.dark')) + ic(isDark() ? 'sun' : 'moon') + '</button></nav></div></aside>');
   }
   function openFilters() {
     openLayer('filters', '<aside class="drawer left" role="dialog" aria-modal="true" aria-labelledby="fHead"><div class="drawer-h"><h2 id="fHead">' + t('shop.filters') + '</h2><button class="icon-btn" data-action="close-layer" aria-label="' + t('a.close') + '" data-autofocus>' + ic('close') + '</button></div><div class="drawer-b filters" style="position:static;display:grid" id="filterDrawerBody">' + filterGroups() + '</div><div class="drawer-f"><button class="btn btn-primary btn-block" data-action="close-layer" id="filterShow">' + t('shop.show', { n: num(filtered().length) }) + '</button><button class="btn btn-ghost btn-block" data-action="f-clear">' + t('shop.reset') + '</button></div></aside>');
@@ -612,7 +615,7 @@
   }
 
   /* ---------- actions ---------- */
-  function setLang(l) { lang = l; prefs.lang = l; store.set('ninikolah-prefs', prefs); document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr'; render(true); }
+  function setLang(l) { if (location.search) history.replaceState(null, '', location.pathname + location.hash); lang = l; prefs.lang = l; store.set('ninikolah-prefs', prefs); document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr'; render(true); }
   function toggleWish(id) {
     var i = S.wish.indexOf(id), on = i < 0, p = P(id);
     if (on) S.wish.push(id); else S.wish.splice(i, 1);

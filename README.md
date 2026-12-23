@@ -2,7 +2,7 @@
 
 A bilingual storefront demo with a 3D hat you can turn and recolor, and sizing by head measurement.
 
-**Live demo:** https://adelehshafi.github.io/ninikolah/
+**Live demo:** https://adelehshafi.github.io/ninikolah/ (in Persian: https://adelehshafi.github.io/ninikolah/?lang=fa)
 
 ![Home page with the 3D hat](docs/home.jpg)
 ![Shopping by age and collection](docs/products.jpg)
@@ -11,12 +11,12 @@ A bilingual storefront demo with a 3D hat you can turn and recolor, and sizing b
 
 - Turn the 3D hat and change its color
 - Find the right size from age or head circumference
-- Browse collections, save favorites and fill the cart
-- Persian and English, light and dark
+- Browse collections, save favorites, and fill the cart
+- English and Persian, light and dark
 
 ## Built with
 
-HTML, CSS and JavaScript, with no framework and no build step.
+HTML, CSS, and JavaScript, with no framework and no build step.
 
 ## Run it
 
@@ -26,7 +26,7 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 ## Note
 
-This is an interactive front-end prototype. Names, prices and contact details are sample data, and nothing is sent to a server.
+This is an interactive front-end prototype. Names, prices, and contact details are sample data, and nothing is sent to a server.
 
 ---
 
