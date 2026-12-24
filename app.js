@@ -591,7 +591,7 @@
     $('#main').innerHTML = r.r === 'nf' ? viewNotFound() : VIEWS[r.r]();
     document.body.classList.toggle('has-sticky', r.r === 'p' && !!P(r.a));
     var title = r.r === 'p' && P(r.a) ? L(P(r.a)).name : (TITLES[r.r] ? t(TITLES[r.r]) : null);
-    document.title = (title ? title + ' · ' : '') + t('brand') + (title ? '' : ' · ' + t('tagline'));
+    document.title = (title ? title + ' · ' : '') + t('brand') + (title ? '' : ' · ' + t('tagline')) + (document.documentElement.lang === 'fa' ? ' (نمونه)' : ' (demo)');
     updateCounts(); after(r);
     if (!keepScroll) {
       if (r.r === 'help' && r.a) { var tg = document.getElementById('h-' + r.a); if (tg) { setTimeout(function () { tg.scrollIntoView({ block: 'start' }); }, 30); return; } }
