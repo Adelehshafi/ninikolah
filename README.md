@@ -7,12 +7,23 @@ A bilingual storefront demo with a 3D hat you can turn and recolor, and sizing b
 ![Home page with the 3D hat](docs/home.jpg)
 ![Shopping by age and collection](docs/products.jpg)
 
+## The business problem
+
+Parents return children’s hats because the size was a guess, and flat photos do not show the shape.
+
 ## What you can try
 
 - Turn the 3D hat and change its color
 - Find the right size from age or head circumference
 - Browse collections, save favorites, and fill the cart
 - English and Persian, light and dark
+
+## Engineering notes
+
+- The hat is a 3D model you can turn and recolor.
+- Text typed by visitors is escaped before it is shown.
+- The cart stays in this browser (`localStorage`), and the shop still works when storage is blocked.
+- Prices are stored in one currency and shown in US dollars or tomans at a fixed sample rate.
 
 ## Built with
 
@@ -27,6 +38,10 @@ Open `index.html` in a browser, or serve the folder with any static server.
 ## Note
 
 This is an interactive front-end prototype. Names, prices, and contact details are sample data, and nothing is sent to a server.
+
+## License
+
+The code is available under the [MIT License](LICENSE). 
 
 ---
 
